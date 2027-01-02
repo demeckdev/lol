@@ -12,7 +12,7 @@ Landing estática para dueños y corredores de inmobiliarias chicas y medianas d
 
 ## Código
 
-- Mantené el sitio estático y simple: `index.html`, `styles.css` y `assets/`, sin framework ni dependencias.
+- Mantené el sitio estático y simple: `index.html`, `404.html`, `styles.css` y `assets/`, sin framework ni dependencias.
 - Diseñá primero para celular y después adaptá a tablet y escritorio. Revisá a 390 px de ancho y en escritorio.
 - Mantené el video liviano (idealmente menos de 8 MB) y usá rutas relativas para los archivos.
 - Editá los archivos originales; `public/` se genera al publicar.

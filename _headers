@@ -1,0 +1,14 @@
+# Encabezados que Netlify agrega a cada respuesta.
+# 'unsafe-inline' hace falta para el script del video de index.html y para el badge
+# que Netlify suma en el plan gratis. frame-src y form-action también son por el badge.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'self'; form-action https://app.netlify.com; base-uri 'none'; frame-ancestors 'none'
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+
+# Si cambia la tipografía, hay que cambiarle el nombre al archivo.
+/assets/inter-latin.woff2
+  Cache-Control: public, max-age=31536000, immutable

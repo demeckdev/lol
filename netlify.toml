@@ -1,9 +1,3 @@
 [build]
-  command = "rm -rf public && mkdir -p public && cp -R index.html styles.css assets public/"
+  command = "rm -rf public && mkdir -p public && cp -R index.html 404.html styles.css robots.txt sitemap.xml favicon.ico _headers assets public/"
   publish = "public"
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"

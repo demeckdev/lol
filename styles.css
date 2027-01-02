@@ -1,19 +1,38 @@
 /* Leads al Toque. Estilos base para celular; los @media adaptan a pantallas más grandes. */
 
+@font-face {
+  font-family: Inter;
+  src: url("assets/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Arial ajustada a las medidas de Inter, para que el texto no salte al cargar la fuente. */
+@font-face {
+  font-family: "Inter fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
 * {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 16px;
+  scroll-padding-top: 84px;
+  scroll-padding-bottom: 84px; /* que el badge de Netlify no tape el foco */
 }
 
 body {
   margin: 0;
   background: #f6f5ef;
   color: #121b27;
-  font-family: Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-family: Inter,"Inter fallback",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -26,16 +45,20 @@ h1,h2,h3,p {
   margin: 0;
 }
 
+p {
+  text-wrap: pretty;
+}
+
 h1,h2,h3 {
   line-height: 1.12;
-  letter-spacing: -.035em;
+  letter-spacing: -.028em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.65rem,11.5vw,4.6rem);
+  font-size: clamp(2.3rem,10.4vw,4.1rem);
   font-weight: 800;
-  letter-spacing: -.055em;
+  letter-spacing: -.04em;
   line-height: 1.02;
 }
 
@@ -68,15 +91,43 @@ ul,ol {
   color: #f7f7f2;
 }
 
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 20;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #fff;
+  color: #121b27;
+  font-weight: 700;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+main:focus {
+  outline: none;
+}
+
 header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #121b27;
+  color: #f7f7f2;
   border-bottom: 1px solid rgba(255,255,255,.1);
 }
 
 .bar {
   display: flex;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  padding-bottom: 8px;
   align-items: center;
   justify-content: space-between;
-  min-height: 72px;
+  min-height: 68px;
   gap: 16px;
 }
 
@@ -130,6 +181,7 @@ nav {
 }
 
 .dot {
+  flex: none;
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -193,13 +245,11 @@ h1 em {
   background: #a0f5c9;
 }
 
-.light .primary {
-  background: #121b27;
-  color: #fff;
-}
-
-.light .primary:hover {
-  background: #263747;
+.bar-cta {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: .92rem;
+  white-space: nowrap;
 }
 
 .secondary {
@@ -211,18 +261,13 @@ h1 em {
   background: rgba(255,255,255,.08);
 }
 
-.light .secondary {
-  border-color: #c9ceca;
-  color: #121b27;
-}
-
-.light .secondary:hover {
-  background: #e9ebe3;
-}
-
-a: focus-visible,summary:focus-visible,video:focus-visible {
+a:focus-visible,summary:focus-visible,video:focus-visible {
   outline: 3px solid #e9a23b;
   outline-offset: 4px;
+}
+
+.faq :focus-visible,footer :focus-visible {
+  outline-color: #17754f;
 }
 
 .hero-note {
@@ -239,6 +284,38 @@ a: focus-visible,summary:focus-visible,video:focus-visible {
 .demo h2 {
   font-size: 1.65rem;
   letter-spacing: -.03em;
+}
+
+.transcript {
+  max-width: 420px;
+  margin: 20px auto 0;
+  text-align: left;
+  background: rgba(255,255,255,.05);
+  border-color: rgba(255,255,255,.16);
+}
+
+.transcript summary {
+  padding: 14px 0;
+  font-size: .95rem;
+}
+
+.transcript summary:after {
+  color: #7bedb3;
+}
+
+.transcript ol {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 20px;
+}
+
+.transcript li {
+  color: #c1cad3;
+  font-size: .93rem;
+}
+
+.transcript b {
+  color: #f7f7f2;
 }
 
 .demo>p {
@@ -269,22 +346,6 @@ video {
   background: #121b27;
 }
 
-.demo-link {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  margin-top: 22px;
-  color: #7bedb3;
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-  text-decoration-color: rgba(123,237,179,.4);
-}
-
-.demo-link:hover {
-  text-decoration-color: currentColor;
-}
-
 section.block {
   padding: 68px 0;
 }
@@ -302,6 +363,7 @@ section.block {
 
 .pains {
   display: grid;
+  grid-template-columns: minmax(0,1fr);
   gap: 14px;
 }
 
@@ -353,7 +415,6 @@ section.block {
 .steps {
   display: grid;
   gap: 0;
-  counter-reset: step;
 }
 
 .step {
@@ -405,6 +466,7 @@ section.block {
 
 .features {
   display: grid;
+  grid-template-columns: minmax(0,1fr);
   gap: 14px;
 }
 
@@ -479,9 +541,10 @@ th,td {
   text-align: left;
   border-bottom: 1px solid #edf0e9;
   vertical-align: middle;
+  overflow-wrap: anywhere;
 }
 
-tr: last-child td {
+tr:last-child td {
   border-bottom: 0;
 }
 
@@ -544,11 +607,11 @@ summary {
   line-height: 1.4;
 }
 
-summary: :-webkit-details-marker {
+summary::-webkit-details-marker {
   display: none;
 }
 
-summary: after {
+summary:after {
   content: "+";
   font-size: 1.5rem;
   font-weight: 400;
@@ -578,30 +641,36 @@ details p {
 }
 
 .final h2 {
+  overflow-wrap: break-word;
   max-width: 700px;
   margin: 0 auto;
 }
 
-.final>p {
+.final>.eyebrow {
+  margin: 0 auto 16px;
+}
+
+.final>p:not(.eyebrow) {
   color: #c1cad3;
   margin: 18px auto 28px;
   max-width: 520px;
 }
 
-.final .mail-address,.mail-address {
+.final>.mail-address:not(.eyebrow) {
   font-size: .86rem;
   color: #b9c4ce;
-  margin-top: 16px;
+  margin: 16px auto 0;
   overflow-wrap: anywhere;
 }
 
-.light .mail-address {
-  color: #4c5865;
+.mail-address a {
+  display: inline-block;
+  padding: 4px 0;
 }
 
 footer {
   border-top: 1px solid #e3e4db;
-  padding: 28px 0;
+  padding: 28px 0 80px; /* lugar para el badge de Netlify */
   font-size: .88rem;
   color: #4c5865;
 }
@@ -624,6 +693,9 @@ footer {
 }
 
 .footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   text-underline-offset: 3px;
 }
 
@@ -639,7 +711,7 @@ footer {
     justify-content: center;
   }
   .pains,.features {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
   .feature.wide {
     grid-column: 1/-1;
@@ -650,8 +722,16 @@ footer {
   .hero {
     padding-top: 60px;
   }
+  .footer>span {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .footer-links {
+    flex-wrap: nowrap;
+  }
   .footer {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
   }
@@ -667,6 +747,7 @@ footer {
     align-items: center;
   }
   nav a {
+    padding: 8px 0;
     text-decoration: none;
     font-size: .93rem;
     color: #d2d9df;
@@ -678,10 +759,14 @@ footer {
     display: grid;
     grid-template-columns: 1.35fr .85fr;
     gap: 64px;
-    align-items: center;
+    align-items: start;
   }
   .hero {
-    padding: 48px 0 56px;
+    padding: 84px 0 56px;
+  }
+  .footer>span {
+    order: 0;
+    flex-basis: auto;
   }
   .actions {
     flex-direction: row;
@@ -700,9 +785,6 @@ footer {
     max-width: 326px;
     border-radius: 32px;
   }
-  .demo-link {
-    margin-top: 16px;
-  }
   section.block {
     padding: 96px 0;
   }
@@ -710,7 +792,7 @@ footer {
     margin-bottom: 44px;
   }
   .pains {
-    grid-template-columns: repeat(6,1fr);
+    grid-template-columns: repeat(6,minmax(0,1fr));
     gap: 18px;
   }
   .pain {
@@ -803,6 +885,22 @@ footer {
   }
 }
 
+@media (max-width: 359px) {
+  .bar {
+    gap: 8px;
+  }
+
+  .bar .brand {
+    gap: 7px;
+    font-size: 1.05rem;
+  }
+
+  .bar .logo {
+    width: 28px;
+    height: 28px;
+  }
+}
+
 @media (max-width: 599px) {
   .final {
     padding-left: 16px;
@@ -813,5 +911,40 @@ footer {
     padding-left: 12px;
     padding-right: 12px;
     gap: 8px;
+  }
+}
+
+/* Página 404 */
+.not-found {
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  padding: 48px 0;
+}
+
+@media (min-width: 600px) and (max-width: 959px) {
+  h1 em {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 359px) {
+  .actions .btn {
+    font-size: .92rem;
+  }
+}
+
+/* Celular acostado: el encabezado no queda fijo y el video entra completo. */
+@media (max-height: 480px) {
+  html {
+    scroll-padding-top: 16px;
+  }
+
+  header {
+    position: static;
+  }
+
+  .video-frame {
+    max-width: calc((100vh - 48px) * 9 / 16 + 16px);
   }
 }
